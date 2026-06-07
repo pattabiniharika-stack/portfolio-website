@@ -1,0 +1,170 @@
+/* Reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background: #f4f4f4;
+  color: #222;
+}
+
+/* Skip Link */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+}
+
+.skip-link:focus {
+  left: 20px;
+  top: 20px;
+  background: #000;
+  color: #fff;
+  padding: 10px;
+  z-index: 1000;
+}
+
+/* Container */
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px 0;
+}
+
+/* Header */
+
+header {
+  background: #222;
+  color: white;
+  padding: 20px 0;
+}
+
+header h1 {
+  margin-bottom: 10px;
+}
+
+/* Navigation */
+
+.nav-list {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.nav-list a {
+  color: white;
+  text-decoration: none;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+  text-decoration: underline;
+}
+
+/* Hero */
+
+.hero {
+  background: white;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.hero h2 {
+  margin-bottom: 15px;
+}
+
+/* Buttons */
+
+.btn,
+button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  background: #222;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover,
+button:hover,
+.btn:focus,
+button:focus {
+  opacity: 0.9;
+}
+
+/* Cards */
+
+.card {
+  background: white;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+/* Form */
+
+form {
+  background: white;
+  padding: 20px;
+  border-radius: 5px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #999;
+  border-radius: 4px;
+}
+
+/* Focus Accessibility */
+
+input:focus,
+textarea:focus,
+button:focus {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}
+
+/* Footer */
+
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+  .nav-list {
+    flex-direction: column;
+  }
+
+}
