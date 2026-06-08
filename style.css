@@ -1,4 +1,36 @@
-/* Reset */
+/* =========================
+   CSS VARIABLES
+========================= */
+
+:root {
+
+  --bg-color: #f5f5f5;
+  --text-color: #222;
+  --card-bg: #ffffff;
+  --primary-color: #2563eb;
+  --header-bg: #111827;
+  --header-text: #ffffff;
+  --border-color: #d1d5db;
+
+}
+
+/* Dark Mode */
+
+.dark-mode {
+
+  --bg-color: #111827;
+  --text-color: #f9fafb;
+  --card-bg: #1f2937;
+  --primary-color: #60a5fa;
+  --header-bg: #000000;
+  --header-text: #ffffff;
+  --border-color: #374151;
+
+}
+
+/* =========================
+   RESET
+========================= */
 
 * {
   margin: 0;
@@ -6,165 +38,390 @@
   box-sizing: border-box;
 }
 
-/* Body */
+/* =========================
+   BODY
+========================= */
 
 body {
+
   font-family: Arial, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
   line-height: 1.6;
-  background: #f4f4f4;
-  color: #222;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+
 }
 
-/* Skip Link */
+/* =========================
+   ACCESSIBILITY
+========================= */
 
 .skip-link {
+
   position: absolute;
   left: -9999px;
-  top: auto;
+
 }
 
 .skip-link:focus {
+
   left: 20px;
   top: 20px;
-  background: #000;
-  color: #fff;
+  background: black;
+  color: white;
   padding: 10px;
   z-index: 1000;
+
 }
 
-/* Container */
+/* =========================
+   CONTAINER
+========================= */
 
 .container {
+
   width: 90%;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: auto;
-  padding: 20px 0;
+
 }
 
-/* Header */
+/* =========================
+   HEADER
+========================= */
 
 header {
-  background: #222;
-  color: white;
+
+  background: var(--header-bg);
+  color: var(--header-text);
   padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
 }
 
-header h1 {
-  margin-bottom: 10px;
+.header-wrapper {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
 }
 
-/* Navigation */
+/* =========================
+   NAVIGATION
+========================= */
 
 .nav-list {
+
   display: flex;
   gap: 20px;
   list-style: none;
   flex-wrap: wrap;
+
 }
 
 .nav-list a {
+
   color: white;
   text-decoration: none;
+  font-weight: bold;
+
 }
 
 .nav-list a:hover,
 .nav-list a:focus {
-  text-decoration: underline;
+
+  color: var(--primary-color);
+
 }
 
-/* Hero */
+/* =========================
+   HERO SECTION
+========================= */
 
 .hero {
-  background: white;
-  padding: 60px 0;
+
+  min-height: 90vh;
+
+  display: grid;
+  place-items: center;
+
   text-align: center;
+  padding: 40px 20px;
+
+}
+
+.hero-content {
+
+  max-width: 700px;
+
 }
 
 .hero h2 {
-  margin-bottom: 15px;
+
+  font-size: 3rem;
+  margin-bottom: 20px;
+
 }
 
-/* Buttons */
+.hero p {
+
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+
+}
+
+/* =========================
+   BUTTONS
+========================= */
 
 .btn,
 button {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 10px 20px;
-  border: none;
-  background: #222;
+
+  background: var(--primary-color);
   color: white;
+
+  padding: 12px 24px;
+
+  border: none;
+  border-radius: 8px;
+
   cursor: pointer;
   text-decoration: none;
+
+  transition: transform 0.2s ease;
+
 }
 
 .btn:hover,
-button:hover,
-.btn:focus,
-button:focus {
-  opacity: 0.9;
+button:hover {
+
+  transform: translateY(-2px);
+
 }
 
-/* Cards */
+/* =========================
+   GRID LAYOUT
+========================= */
+
+.grid-layout {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 25px;
+
+  margin-top: 40px;
+
+}
+
+/* =========================
+   CARDS
+========================= */
 
 .card {
-  background: white;
-  padding: 20px;
-  margin-top: 20px;
-  border-radius: 5px;
+
+  background: var(--card-bg);
+
+  padding: 25px;
+
+  border-radius: 15px;
+
+  border: 1px solid var(--border-color);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
 }
 
-/* Form */
+.card:hover {
+
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.1);
+
+}
+
+.card h3 {
+
+  margin-bottom: 15px;
+
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-content {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(300px, 1fr));
+
+  gap: 40px;
+
+  align-items: center;
+
+  padding: 60px 0;
+
+}
+
+/* =========================
+   PROJECTS SECTION
+========================= */
+
+.projects {
+
+  padding: 60px 0;
+
+}
+
+/* =========================
+   FORM
+========================= */
 
 form {
-  background: white;
-  padding: 20px;
-  border-radius: 5px;
+
+  background: var(--card-bg);
+
+  padding: 30px;
+
+  border-radius: 15px;
+
+  border: 1px solid var(--border-color);
+
 }
 
 .form-group {
+
   margin-bottom: 20px;
+
 }
 
 label {
+
   display: block;
   margin-bottom: 8px;
   font-weight: bold;
+
 }
 
 input,
 textarea {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #999;
-  border-radius: 4px;
-}
 
-/* Focus Accessibility */
+  width: 100%;
+
+  padding: 12px;
+
+  border-radius: 8px;
+
+  border: 1px solid var(--border-color);
+
+  background: transparent;
+
+  color: var(--text-color);
+
+}
 
 input:focus,
-textarea:focus,
-button:focus {
-  outline: 3px solid #005fcc;
-  outline-offset: 2px;
+textarea:focus {
+
+  outline: 3px solid var(--primary-color);
+
 }
 
-/* Footer */
+/* =========================
+   DARK MODE TOGGLE
+========================= */
+
+.theme-toggle {
+
+  background: var(--primary-color);
+
+  color: white;
+
+  border: none;
+
+  padding: 10px 16px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+}
+
+/* =========================
+   FOOTER
+========================= */
 
 footer {
-  background: #222;
+
+  background: var(--header-bg);
   color: white;
+
   text-align: center;
+
   padding: 20px 0;
-  margin-top: 40px;
+
+  margin-top: 60px;
+
 }
 
-/* Responsive Design */
+/* =========================
+   MOBILE FIRST
+========================= */
+
+/* Small Devices */
 
 @media (max-width: 768px) {
 
-  .nav-list {
+  .header-wrapper {
+
     flex-direction: column;
+    text-align: center;
+
+  }
+
+  .nav-list {
+
+    justify-content: center;
+
+  }
+
+  .hero h2 {
+
+    font-size: 2rem;
+
+  }
+
+}
+
+/* Extra Small Devices */
+
+@media (max-width: 480px) {
+
+  .hero h2 {
+
+    font-size: 1.7rem;
+
+  }
+
+  .btn,
+  button {
+
+    width: 100%;
+
   }
 
 }
