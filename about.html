@@ -24,7 +24,19 @@
 
     <div class="container">
 
-      <h1>Niharika Portfolio</h1>
+  <div class="header-wrapper">
+
+    <h1>Niharika Portfolio</h1>
+
+    <button
+      class="theme-toggle"
+      id="themeToggle"
+      aria-label="Toggle Dark Mode"
+    >
+      Dark Mode
+    </button>
+
+  </div>
 
       <nav aria-label="Main Navigation">
 
@@ -111,6 +123,17 @@
     </div>
 
   </footer>
+<script>
 
+  const toggleButton =
+    document.getElementById("themeToggle");
+
+  toggleButton.addEventListener("click", () => {
+
+    document.body.classList.toggle("dark-mode");
+
+  });
+
+</script>
 </body>
 </html>
